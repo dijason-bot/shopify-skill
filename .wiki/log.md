@@ -15,3 +15,4 @@
 - 新增 `CONVENTIONS.md`（目录分层、YAML Frontmatter 规范、零凭据/零 PII 红线与任意 AI 上手协议）与 `.gitignore`。
 - 新增通用技能：`skills/dtc-daily-report/`（含 Google Ads `lag_bucket` 枚举校准与滚动池化 ROAS 方法论）与 `skills/judgeme-review-moderation/`（含增量断点审核脚本、跳过已隐藏评与 SEO/GEO 分级）。
 - 新增品牌专属目录：`brands/freshine/`（`BRAND.md`、`freshine-dtc-operations` Skill、16 接口 MCP 契约与动态状态模板），与通用层严格解耦。
+- 升级 `judgeme-review-moderation`：新增「商品-内容匹配度双层校验」（跨行业离题 / 品类冲突 / 系列串品规则引擎 + 每日 AI 属性级语义复核）。

@@ -91,6 +91,44 @@ def is_verified_buyer(rev: Dict[str, Any]) -> bool:
     return v in ("buyer", "verified-purchase", "admin", "web-shop", "true") or "buyer" in v
 
 
+def check_product_relevance(prod_title: str, text_low: str, rules: Dict[str, Any]) -> List[str]:
+    """检测评价正文与当前商品是否明显不符（跨行业离题 / 品类冲突 / 系列张冠李戴）。"""
+    rel = rules.get("product_relevance") or {}
+    if not rel or not prod_title or prod_title == "—":
+        return []
+    prod_low = prod_title.lower()
+    if any(sk in prod_low for sk in rel.get("skip_product_titles", [])):
+        return []
+
+    issues: List[str] = []
+    for kw in rel.get("off_topic_keywords", []):
+        if re.search(rf"(?<!\w){re.escape(kw.lower())}(?!\w)", text_low):
+            issues.append(f"评价内容与当前品类明显无关（命中离题词 `{kw}`）")
+            break
+    for rule in rel.get("category_conflict_rules", []):
+        has_any = [k.lower() for k in rule.get("product_has_any", [])]
+        not_any = [k.lower() for k in rule.get("product_not_any", [])]
+        if any(k in prod_low for k in has_any) and not any(k in prod_low for k in not_any):
+            conflict_terms = [k.lower() for k in rule.get("review_must_not_only_talk_about", [])]
+            expected_terms = [k.lower() for k in rule.get("review_expected_any", [])]
+            hit_conflict = [t for t in conflict_terms if t in text_low]
+            if hit_conflict and not any(t in text_low for t in expected_terms):
+                issues.append(f"品类不符（{rule.get('name')}：正文提 `{hit_conflict[0]}` 且未提本品特征）")
+                break
+    series_names = [s.lower() for s in rel.get("series_names", [])]
+    pairing_words = [p.lower() for p in rel.get("pairing_context_words", [])]
+    current_series = [s for s in series_names if re.search(rf"(?<!\w){re.escape(s)}(?!\w)", prod_low)]
+    if current_series:
+        mentioned_others = [
+            s for s in series_names
+            if s not in current_series and re.search(rf"(?<!\w){re.escape(s)}(?!\w)", text_low)
+        ]
+        mentions_current = any(re.search(rf"(?<!\w){re.escape(s)}(?!\w)", text_low) for s in current_series)
+        if mentioned_others and not mentions_current and not any(p in text_low for p in pairing_words):
+            issues.append(f"疑似串品评价（本品为 `{current_series[0]}`，正文却指名 `{mentioned_others[0]}`）")
+    return issues
+
+
 def fetch_reviews_since(
     domain: str,
     token: str,
@@ -233,6 +271,11 @@ def audit_reviews(reviews: List[Dict[str, Any]], rules: Dict[str, Any]) -> Dict[
             seo_geo_notes.append("伤 GEO：未验证极端差评易被 AI 搜索引擎抓入品牌负面摘要")
         if hit_attacks and not verified:
             yellow_reasons.append(f"未验证购买且含攻击词: {', '.join(hit_attacks[:3])}")
+
+        rel_issues = check_product_relevance(prod_title, text_low, rules)
+        if rel_issues:
+            yellow_reasons.extend(rel_issues)
+            seo_geo_notes.append("伤 SEO/GEO：评价与当前商品不符会污染商品页语义相关性，并误导 AI 搜索引擎回答该商品特征")
 
         geo_neg_hits = [t for t, kws in geo_neg_themes.items() if any(kw in text_low for kw in kws)]
         item = {

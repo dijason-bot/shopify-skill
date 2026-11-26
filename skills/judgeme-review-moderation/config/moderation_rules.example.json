@@ -69,6 +69,17 @@
     "shipping",
     "customer service"
   ],
+  "product_relevance": {
+    "skip_product_titles": ["judge.me shop reviews", "shop reviews"],
+    "off_topic_keywords": [
+      "shoes", "sneakers", "t-shirt", "dress", "lipstick", "skincare", "shampoo",
+      "headphones", "earbuds", "charger", "phone case", "laptop", "keyboard",
+      "dog food", "cat food", "supplement", "vitamin", "protein powder", "coffee maker"
+    ],
+    "series_names": [],
+    "pairing_context_words": ["with", "paired", "match", "matching", "along", "and the", "plus", "together"],
+    "category_conflict_rules": []
+  },
   "behavioral": {
     "min_gibberish_repeat_len": 5,
     "burst_same_author_count": 2,
