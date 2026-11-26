@@ -1,24 +1,52 @@
-# Shopify 项目知识库
+# Shopify 独立站搭建、工具与 DTC 全链路运营方法论（shopify-skill）
 
-从 [LLM Wiki](.wiki/_index.md) 开始，查看可用技能、结论和历次执行记录。
+> **项目定位**：本仓库是一套面向 **Shopify 独立站全生命周期** 的标准化运营指导、实施方案、工具封装与实战沉淀库。旨在将日常建站、工具集成与 DTC 增长经验持续提炼为**跨品牌可复用、零随意性、任何 AI 模型（Antigravity / Claude Code / Codex / Cursor / Hermes）开箱即用的系统化方法论**。
 
-首轮官方资料核对日期为 **2026-11-18**。功能地图覆盖商家后台、主题与自建店面、应用和平台 API。项目手册结合美国定制窗饰业务，附有诊断、测试和上线步骤。每个专题提供官方入口，可按问题追查具体页面、字段和变更。
+---
 
-| 入口 | 层级 | 用途 |
-| --- | --- | --- |
-| [项目约定](AGENTS.md) · [仓库行业规范](CONVENTIONS.md) | 规范 | 目录分层（通用 vs 品牌）、YAML 格式标准、安全红线与任意 AI 上手顺序 |
-| [Shopify 项目技能](skills/shopify-project/SKILL.md) | 通用 | 复用研究、配置、开发和诊断工作流 |
-| [页面开发与体验验证](skills/shopify-page-delivery/SKILL.md) | 通用 | 主题开发、可交互预览、功能测试、SimGym、发布回滚与真实订单复盘 |
-| [高客单 DTC 每日经营分析](skills/dtc-daily-report/SKILL.md) | 通用 | 6 大 DTC 诊断模型、Google Ads 转化周期校准、全店 MER 与 8 页 A4 日报规范 |
-| [Judge.me 评价风控与 SEO/GEO](skills/judgeme-review-moderation/SKILL.md) | 通用 | 增量断点巡检、跳过已隐藏评、输出可搜标题+邮箱、四级风控与 SEO/GEO 影响 |
-| [Freshine 品牌专属知识库](brands/freshine/BRAND.md) | 品牌 | Freshine（freshinelife.com）产品矩阵、运营总控 Skill 与 16 接口 MCP 契约 |
-| [商家后台功能地图](skills/shopify-project/references/merchant.md) | 通用 | 商品、运营、支付、营销、渠道、B2B、POS 与分析 |
-| [开发与 API 地图](skills/shopify-project/references/development.md) | 通用 | 官方技能、主题、应用、GraphQL、扩展、Headless 和 AI Commerce |
-| [美国定制窗饰实操手册](skills/shopify-project/references/window-coverings.md) | 通用 | 定制商品、香港收款、样品复购、Google Feed、归因与上线 |
-| [官方更新与核查方法](skills/shopify-project/references/updates.md) | 通用 | 版本基线、重点公告、更新与验证记录格式 |
+## 一、三大核心方法论支柱
 
-从实际问题进入相应专题。例：“香港主体的 USD 订单为什么出现转换费？”先读窗饰手册的支付诊断，“如何增加按尺寸计价？”先读商品建模与开发选型。资料的覆盖粒度是功能域和实施入口。具体后台开关、地区资格及 API 字段以办理当时的官方资料与店铺验证为准。
+1. **Shopify 网站搭建（Build）**：建站架构、主题开发、定制商品建模、可交互预览、CRO 体验验收、发布与回滚闭环。
+2. **Shopify 工具与数据栈（Tools & Integration）**：商家后台功能地图、API / GraphQL / 本地只读 MCP 集成、第三方生态（Judge.me、Omnisend、GA4、Google Ads / Meta Ads）工程化接入与数据口径排坑。
+3. **DTC 独立站全链路运营（Operate & Grow）**：每日经营分析与高管级日报、三因子对数增长拆解、广告转化周期校准与全渠道 MER、小样/EDM 自动化留存、评价风控与 SEO/GEO 口碑资产沉淀。
 
-[Shopify 帮助中心](https://help.shopify.com/en) · [Shopify 开发文档](https://shopify.dev/docs) · [官方 AI Toolkit](https://shopify.dev/docs/api/ai-toolkit) · [Fall ’26 Editions](https://www.shopify.com/editions/fall2026)
+---
 
-本项目已接入 [LLM Wiki 官方可移植协议](vendor/llm-wiki/AGENTS.md)。上游来源为 [nvk/llm-wiki](https://github.com/nvk/llm-wiki)，下载内容的 Git blob 为 `2b175304d72aa3e8654ef7f9ed7b7d0b6fcaf94e`。
+## 二、仓库导航（严格分层：通用能力 vs 品牌专属）
+
+> 任何新增文件必须严格遵守 [CONVENTIONS.md](CONVENTIONS.md) 的目录准入与格式规范，严禁随意在根目录或跨层堆放文件。
+
+| 入口 | 层级 | 所属支柱 | 用途 |
+| --- | --- | --- | --- |
+| [AGENTS.md](AGENTS.md) · [CONVENTIONS.md](CONVENTIONS.md) | 治理规范 | 全局 | 目录零随意铁律、通用 vs 品牌边界、YAML 格式标准与任意 AI 上手顺序 |
+| [Shopify 项目技能](skills/shopify-project/SKILL.md) | 通用 | 搭建 / 工具 | 后台配置、商品建模、支付、开发选型与官方更新核查 |
+| [页面开发与体验验证](skills/shopify-page-delivery/SKILL.md) | 通用 | 搭建 | 主题开发、可交互预览、功能测试、SimGym、发布回滚与真实订单复盘 |
+| [高客单 DTC 每日经营分析](skills/dtc-daily-report/SKILL.md) | 通用 | DTC 运营 | 6 大 DTC 诊断模型、Google Ads 转化周期校准、全店 MER 与 8 页 A4 日报 |
+| [Judge.me 评价风控与 SEO/GEO](skills/judgeme-review-moderation/SKILL.md) | 通用 | 工具 / 运营 | 增量断点巡检、自动跳过已隐藏评、可搜标题+邮箱、四级 SEO/GEO 矩阵 |
+| [Freshine 品牌专属知识库](brands/freshine/BRAND.md) | 品牌专属 | 实战落地 | Freshine（`freshinelife.com`）品牌画像、运营总控 Skill 与 16 接口 MCP 契约 |
+| [LLM Wiki 长期知识库](.wiki/_index.md) | 知识库 | 全局沉淀 | 遵循 [nvk/llm-wiki](vendor/llm-wiki/AGENTS.md) 协议的脱敏证据、主题编译与活动日志 |
+
+### 专项参考地图
+- [商家后台功能地图](skills/shopify-project/references/merchant.md) · [开发与 API 地图](skills/shopify-project/references/development.md) · [美国定制窗饰实操手册](skills/shopify-project/references/window-coverings.md) · [官方更新与核查方法](skills/shopify-project/references/updates.md)
+- [DTC 6 大诊断模型](skills/dtc-daily-report/references/dtc-diagnostic-playbook.md) · [Google Ads 转化周期校准](skills/dtc-daily-report/references/ads-maturity-calibration.md) · [8 页 A4 日报规范](skills/dtc-daily-report/references/report-spec.md)
+
+---
+
+## 三、方法论阶段性沉淀（Methodology Milestones）
+
+> 在日常实战沟通中形成的有效方案、排坑经验与新规则，均按阶段汇总沉淀于此，形成可演进的运营体系。
+
+- **阶段 1（2026-11-18）· Shopify 建站与开发底座**：完成 Shopify 商家后台、开发 API、美国定制窗饰实操与页面交付验收技能建设，接入 `nvk/llm-wiki` 协议。
+- **阶段 2（2026-11-25）· 高客单 DTC 日报与数据口径方法论**：
+  - 确立「确定性脚本算表 + AI 商业洞察」分离架构与 8 页 A4 高管级日报规范；
+  - 攻克 Google Ads 两大工程深坑：① `segments.conversion_lag_bucket` 为枚举 ID（`16..20` 对应 `14–90 天`），非字面天数；② BigQuery 昨日花费低估 `20%–23%`，须用次日直连快照纠偏；
+  - 确立「停用单日预测 → 分系列 `M(n)` 转化周期校准滚动池化 ROAS + 7 日全店 MER 护栏」的预算决策模型；
+  - 确立 Omnisend「自动化流（弃结账/小样跟进）效率为群发 8~25 倍」的留存优先原则。
+- **阶段 3（2026-11-26）· Judge.me 评价风控（SEO/GEO）与多品牌分层治理**：
+  - 落地只读增量断点评价审核引擎（自动忽略已隐藏评、输出后台可直接搜索的完整标题+邮箱、遵守 FTC 合规绝不自动删评）；
+  - 建立 SEO/GEO 四级评价影响矩阵（重点拦截伤 SEO 的重复 UGC 文案，以及伤 GEO 的真实差评——须用自然美式英文公开回复补救方案）；
+  - 正式确立 `skills/`（通用）与 `brands/<slug>/`（品牌专属）双层目录治理与零随意准入规范。
+
+---
+
+[Shopify 帮助中心](https://help.shopify.com/en) · [Shopify 开发文档](https://shopify.dev/docs) · [官方 AI Toolkit](https://shopify.dev/docs/api/ai-toolkit)

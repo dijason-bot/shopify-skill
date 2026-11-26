@@ -61,7 +61,22 @@ summary: 面向所有 AI 模型（Antigravity / Claude Code / Codex / Cursor / H
 
 ---
 
-## 4. 安全与合规红线（铁律）
+## 4. 目录与文件零随意准入铁律（Directory Governance）
+
+为防止长期迭代导致仓库腐化，所有贡献者与 AI 模型必须严格遵守以下准入规则：
+
+1. **根目录白名单（严禁在根目录随意新增文件或目录）**：
+   - 允许的根目录文件仅限 4 个：`README.md`、`AGENTS.md`、`CONVENTIONS.md`、`.gitignore`。
+   - 允许的一级目录仅限 6 个：`skills/`、`brands/`、`tools/`、`vendor/`、`wiki/`、`.wiki/`。
+2. **新增文件前 3 步必查**：
+   - ① **定层级**：按“通用 vs 品牌黄金法则”确定落位（`skills/` vs `brands/<slug>/` vs `.wiki/`）；
+   - ② **合格式**：文件名小写 `kebab-case`，Markdown 必须含标准 YAML Frontmatter；
+   - ③ **同步索引**：每次新增技能、方法论或重大规则变更，必须同步更新 `README.md`（导航表 + 阶段性沉淀）与 `.wiki/log.md`。
+3. **禁止提交临时产物**：草稿、一次性测试脚本、未脱敏导出表、`.env` 严禁进入仓库。
+
+---
+
+## 5. 安全与合规红线（铁律）
 
 1. **零凭据入库**：严禁提交任何 `.env`、API Token、OAuth 密钥、数据库密码。
 2. **零 PII 入库**：严禁将真实顾客邮箱、姓名、地址、电话或原始订单表提交到 Git（案例说明须脱敏）。

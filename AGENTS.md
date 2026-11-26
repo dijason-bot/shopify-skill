@@ -7,6 +7,7 @@
 本仓库严格执行 **「通用能力层 + 品牌专属层 + LLM Wiki」** 分层规范，详见 [CONVENTIONS.md](CONVENTIONS.md)：
 - **通用层 (`skills/`)**：跨所有 Shopify DTC 品牌可复用的技能与脚本（`shopify-project`、`shopify-page-delivery`、`dtc-daily-report`、`judgeme-review-moderation`）。严禁混入特定品牌名、Token 或客户 PII。
 - **品牌层 (`brands/<slug>/`)**：单一品牌专属画像（`BRAND.md`）、专属运营技能、私有 MCP/API 契约与状态模板（如 [brands/freshine/BRAND.md](brands/freshine/BRAND.md)）。
+- **目录零随意铁律**：根目录仅允许 `README.md`、`AGENTS.md`、`CONVENTIONS.md`、`.gitignore` 与 6 个受控一级目录（`skills/`、`brands/`、`tools/`、`vendor/`、`wiki/`、`.wiki/`）；新增方法论或技能时须阶段性总结到 `README.md` 并追加 `.wiki/log.md`。
 - **安全铁律**：严禁提交任何 `.env`、API Token 或未脱敏顾客邮箱/订单数据；评价风控只读预警、严禁自动删评（遵守 FTC 合规）。
 
 项目以 [LLM Wiki](.wiki/_index.md) 为长期知识入口。执行前查适用技能及最近相关记录，结束时按 Wiki 约定将实际操作、验证证据、结论和未决事项写入执行目录，持续维护可复用结论。
