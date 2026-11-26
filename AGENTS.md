@@ -2,6 +2,13 @@
 
 知识摄取、编译、查询、维护及产物归档须先读取 [nvk/llm-wiki 官方可移植协议](vendor/llm-wiki/AGENTS.md)，按项目本地模式执行。用户要求将知识库纳入项目版本管理，因此跟踪 .wiki 的内容。
 
+## 目录分层与任意 AI 模型快速上手（必读）
+
+本仓库严格执行 **「通用能力层 + 品牌专属层 + LLM Wiki」** 分层规范，详见 [CONVENTIONS.md](CONVENTIONS.md)：
+- **通用层 (`skills/`)**：跨所有 Shopify DTC 品牌可复用的技能与脚本（`shopify-project`、`shopify-page-delivery`、`dtc-daily-report`、`judgeme-review-moderation`）。严禁混入特定品牌名、Token 或客户 PII。
+- **品牌层 (`brands/<slug>/`)**：单一品牌专属画像（`BRAND.md`）、专属运营技能、私有 MCP/API 契约与状态模板（如 [brands/freshine/BRAND.md](brands/freshine/BRAND.md)）。
+- **安全铁律**：严禁提交任何 `.env`、API Token 或未脱敏顾客邮箱/订单数据；评价风控只读预警、严禁自动删评（遵守 FTC 合规）。
+
 项目以 [LLM Wiki](.wiki/_index.md) 为长期知识入口。执行前查适用技能及最近相关记录，结束时按 Wiki 约定将实际操作、验证证据、结论和未决事项写入执行目录，持续维护可复用结论。
 
 本项目服务于面向美国消费者的定制窗饰 Shopify 店。任务涉及 Shopify 后台、主题、开发、集成或产品更新时，先读 [skills/shopify-project/SKILL.md](skills/shopify-project/SKILL.md)，按任务读取相应参考资料。按用户要求使用中文，涉及买家内容时用自然的美式英语。

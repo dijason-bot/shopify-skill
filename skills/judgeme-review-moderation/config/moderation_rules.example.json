@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "brand_domain_whitelist": ["yourbrand.com"],
+  "high_risk_test_words": [
+    "test",
+    "testing",
+    "tester",
+    "demo",
+    "dummy",
+    "asdf",
+    "qwerty",
+    "123456",
+    "lorem ipsum",
+    "sample review",
+    "test review",
+    "placeholder",
+    "blah blah"
+  ],
+  "high_risk_profanity_regex": [
+    "\\bf\\s*[u\\*@0-9]\\s*c\\s*k\\w*",
+    "\\bsh[i1\\*!]t\\w*",
+    "\\bb[i1\\*!]tch\\w*",
+    "\\bassh[o0\\*]le\\w*",
+    "\\bbastard\\w*",
+    "\\bc[u\\*]nt\\w*",
+    "\\bd[i1]ckhead\\w*",
+    "\\bwtf\\b",
+    "\\bstfu\\b"
+  ],
+  "high_risk_spam_regex": [
+    "https?://\\S+",
+    "\\bwww\\.\\S+",
+    "\\b(whatsapp|telegram|wechat|signal)\\b",
+    "\\b(crypto|bitcoin|btc|usdt|forex|casino|gambling|betting)\\b",
+    "\\b(buy followers|seo service|free money|make money fast|click here|dm me)\\b"
+  ],
+  "suspicious_attack_words": [
+    "scam",
+    "scammer",
+    "fraud",
+    "fake company",
+    "fake site",
+    "ripoff",
+    "rip off",
+    "rip-off",
+    "steal",
+    "stolen",
+    "liar",
+    "garbage",
+    "trash",
+    "do not buy",
+    "stay away",
+    "avoid this"
+  ],
+  "geo_negative_themes": {
+    "缺少说明书/安装困难": ["no instructions", "instruction", "puzzle", "hard to install", "missing parts", "missing hardware"],
+    "发错货/尺寸不符": ["wrong item", "wrong size", "wrong color", "doesn't fit", "too short", "too long"],
+    "物流延误/破损": ["never arrived", "damaged", "broken", "delayed", "weeks late", "lost package"],
+    "客服无响应/售后差": ["no response", "customer service", "never replied", "refused refund", "worst service"]
+  },
+  "geo_positive_signals": [
+    "quality",
+    "custom",
+    "fit",
+    "fabric",
+    "material",
+    "easy to install",
+    "recommend",
+    "shipping",
+    "customer service"
+  ],
+  "behavioral": {
+    "min_gibberish_repeat_len": 5,
+    "burst_same_author_count": 2,
+    "min_meaningful_chars": 3,
+    "low_rating_threshold": 3
+  }
+}

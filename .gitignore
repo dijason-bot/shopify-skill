@@ -1,6 +1,13 @@
-.shopify-tools/
-node_modules/
-.DS_Store
+# Secrets & local credentials (NEVER commit)
 .env
 .env.*
-.wiki/.sessions/
+!.env.example
+*.secret
+*.key
+
+# Local caches & unredacted runtime outputs
+__pycache__/
+*.pyc
+.DS_Store
+output/
+data/raw/
