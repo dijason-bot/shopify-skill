@@ -46,6 +46,9 @@
   - 落地只读增量断点评价审核引擎（自动忽略已隐藏评、输出后台可直接搜索的完整标题+邮箱、遵守 FTC 合规绝不自动删评）；
   - 建立 SEO/GEO 四级评价影响矩阵（重点拦截伤 SEO 的重复 UGC 文案，以及伤 GEO 的真实差评——须用自然美式英文公开回复补救方案）；
   - 正式确立 `skills/`（通用）与 `brands/<slug>/`（品牌专属）双层目录治理与零随意准入规范。
+- **阶段 4（2026-11-27）· 省 Token 混合定时巡检架构 & 日报通用渲染引擎沉淀**：
+  - 确立「本地 macOS `crontab`（0 Token 增量初筛）+ 有新评才唤起空上下文轻量模型（`agy --model flash`）做语义级商品匹配与 SEO/GEO 复核 + Gmail 自动发信」的极致省 Token 自动化范式；
+  - 沉淀通用 8 页 A4 绿白高管级 HTML/PDF 日报渲染引擎（`skills/dtc-daily-report/templates/daily_report.html` + `scripts/render_report.py`）及 Freshine 16 接口 MCP 确定性取数/对账脚本（`brands/freshine/scripts/`）。
 
 ---
 

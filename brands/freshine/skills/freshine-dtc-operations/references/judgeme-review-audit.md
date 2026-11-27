@@ -19,7 +19,8 @@
 | 🔵 **真实已购差评（高 GEO 风险）** | Verified Buyer 的 1~3 星差评，尤其是含具体实体痛点（缺安装说明书、发错顶装/壁装、尺寸/面料问题） | **高 GEO 影响**：ChatGPT / Perplexity / Google AI Overviews 总结 Freshine 优缺点时会直接引用具体场景差评 | **严禁删评**；① 客服立即联系补救；② **在 Judge.me 公开用自然美式英文回复解决方案**（让 AI 爬虫同时抓取品牌售后兜底力）；③ 同步产品/运营团队根治 |
 | 🌟 **GEO 黄金好评（正向资产）** | Verified Buyer + 5 星 + 长文本 + 含具体房间场景/面料/遮光/定制杆轨等实体词 | 极易被 AI 搜索引擎引用为推荐 Freshine 的核心语料，同时提升长尾词 SEO 权重 | **建议在 Judge.me 加精置顶，并复用进 PDP FAQ 或社媒素材** |
 
-## 3. 定时与报告发送
+## 3. 定时与省 Token 混合架构
 
-- 每天早上 **08:00** 自动执行 `--incremental` 增量巡检；
-- 巡检结果落盘至 `shopify/reviews-moderation/output/audit_<YYYY-MM-DD>.md`，发现异常时立即提醒用户并发送报告邮件。
+- 每天 **08:00 与 20:00**（每日 2 次，本地 macOS `crontab`: `0 8,20 * * *`）自动执行 `--incremental` 增量巡检，严禁挂载在超长对话中浪费上下文 Token；
+- 采用 **「0 Token 本地 Python 规则初筛 + 仅当有新增公开评价时唤起全新空上下文轻量模型（`agy --model flash`）做语义复核」** 混合模式；
+- 巡检结果落盘至本地 `shopify/reviews-moderation/output/audit_<YYYY-MM-DD>.md`，并自动通过 Gmail 发送报告邮件至 `<OWNER_EMAIL>`。

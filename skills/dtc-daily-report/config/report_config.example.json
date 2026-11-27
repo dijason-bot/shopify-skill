@@ -1,0 +1,42 @@
+{
+  "brand": "YOUR_BRAND",
+  "store_domain": "yourbrand.com",
+  "currency": "USD",
+  "mcp": {
+    "endpoint": "http://127.0.0.1:8090/mcp",
+    "health_url": "http://127.0.0.1:8090/health",
+    "timeout_seconds": 60
+  },
+  "timezones": {
+    "shopify": "America/Los_Angeles",
+    "ga4": "America/Los_Angeles",
+    "google_ads": "Asia/Hong_Kong",
+    "handoff": "Asia/Shanghai"
+  },
+  "classification": {
+    "sample_keywords": ["swatch", "sample"],
+    "service_keywords": ["protection", "warranty", "service"],
+    "price_diff_keywords": ["price difference", "custom fee", "balance payment"],
+    "watch_zero_sales_keywords": [],
+    "high_value_customer_threshold_usd": 100.0
+  },
+  "thresholds": {
+    "formal_sales_mom_green_pct": 5.0,
+    "formal_sales_mom_red_pct": -15.0,
+    "top3_concentration_yellow_pct": 35.0,
+    "top3_concentration_red_pct": 45.0,
+    "atc_to_checkout_green_pct": 32.0,
+    "atc_to_checkout_red_pct": 28.0,
+    "atc_to_checkout_drop_red_pp": -4.0,
+    "worry_free_attach_green_pct": 20.0,
+    "worry_free_attach_red_pct": 12.0,
+    "discount_rate_promo_max_pct": 38.0,
+    "discount_rate_normal_max_pct": 32.0,
+    "ads_mature_roas_target": 2.0,
+    "ads_mature_roas_red": 1.5,
+    "small_sample_denominator": 50
+  },
+  "pdf": {
+    "chrome_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  }
+}

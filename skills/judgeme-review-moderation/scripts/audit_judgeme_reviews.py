@@ -317,6 +317,20 @@ def audit_reviews(reviews: List[Dict[str, Any]], rules: Dict[str, Any]) -> Dict[
         "yellow_suspicious": yellow_list,
         "blue_verified_negative": blue_list,
         "geo_gold_reviews": geo_gold_list[:5],
+        "all_active_reviews": [
+            {
+                "id": r.get("id"),
+                "created_at": r.get("created_at"),
+                "rating": int(r.get("rating") or 0),
+                "verified": str(r.get("verified") or "none"),
+                "product_title": str(r.get("product_title") or (r.get("product") or {}).get("title") or "—").strip(),
+                "author_name": str((r.get("reviewer") or {}).get("name") or "Anonymous").strip(),
+                "author_email": str((r.get("reviewer") or {}).get("email") or "—").strip(),
+                "title": str(r.get("title") or "").strip() or "(无标题)",
+                "body": str(r.get("body") or "").strip()[:500],
+            }
+            for r in active_reviews
+        ],
     }
 
 
@@ -408,8 +422,28 @@ def main() -> int:
 
     os.makedirs(args.output_dir, exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y-%m-%d")
-    with open(os.path.join(args.output_dir, f"audit_{stamp}.md"), "w", encoding="utf-8") as f:
+    json_path = os.path.join(args.output_dir, f"audit_{stamp}.json")
+    md_path = os.path.join(args.output_dir, f"audit_{stamp}.md")
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+    with open(md_path, "w", encoding="utf-8") as f:
         f.write(md)
+    with open(os.path.join(args.output_dir, "latest_run.json"), "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "run_at": dt.datetime.now().isoformat(timespec="seconds"),
+                "active_scanned": result["active_scanned"],
+                "skipped_hidden": result["skipped_hidden"],
+                "red_count": len(result["red_high_risk"]),
+                "yellow_count": len(result["yellow_suspicious"]),
+                "blue_count": len(result["blue_verified_negative"]),
+                "json_path": json_path,
+                "md_path": md_path,
+            },
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
     print(md)
     return 0
 

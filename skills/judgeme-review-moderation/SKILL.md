@@ -32,7 +32,13 @@ Judge.me API 每条评价均返回 `product_title` 与评价正文 `title + body
 1. **规则层（确定性脚本，零 token）**：自动跳过 `Shop Reviews`，通过 `product_relevance` 配置检测 ① 跨行业离题词、② 品类强冲突（如配件页只谈主品面料）、③ 系列名张冠李戴（排除 `paired with / matching` 正常搭配语境）。
 2. **语义层（每日增量 AI 复核）**：对每日新增的少量评价，由 Agent 逐条对照 `product_title` 检查属性级不符（如手动款评价夸电机遥控、透光纱帘夸 100% 全遮光）；当仅凭商品标题无法确认细节属性时，标注「待对照商品页核实」，绝不主观臆断。
 
-## 4. 快速使用
+## 4. 省 Token 混合定时架构（推荐：本地 Crontab + 空上下文轻量 AI）
+
+严禁在超长主对话里挂载高频 AI 定时任务（每次唤醒会重发整段历史上下文）。推荐采用 [cron_judgeme_audit.example.sh](scripts/cron_judgeme_audit.example.sh) 混合架构（例如 `0 8,20 * * *` 每日 08:00 & 20:00）：
+1. **0 Token 门禁**：本地 crontab 先跑 Python `--incremental`；若新增公开评价数为 `0`，直接退出（0 Token、不打扰）。
+2. **空上下文轻量 AI 复核**：仅在有新增公开评价时，唤起全新空上下文轻量模型（如 `agy -p ... --model flash --effort low`）读取 `latest_run.json` 指向的新评原文做语义级商品匹配与 SEO/GEO 复核，并通过邮件插件发送报告。
+
+## 5. 快速使用
 
 ```bash
 # 首次全量建基线（近 30 天）

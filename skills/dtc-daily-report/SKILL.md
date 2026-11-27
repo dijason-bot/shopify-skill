@@ -33,8 +33,9 @@ updated: 2026-11-26
 - **跨渠道比较口径**：严禁把含浏览归因的 Meta ROAS 直接与 Google Search/Shopping ROAS 横比；跨渠道统一看 **7 日+滚动全店 MER**。
 - **零排版瑕疵**：导出 PDF 后视觉检查中文渲染、表格换行、对账恒等式与 1:1 精确分页。
 
-## 参考文档
+## 参考文档与通用资产
 
-- [DTC 6 大深度诊断模型](references/dtc-diagnostic-playbook.md)
+- [DTC 6 大诊断模型](references/dtc-diagnostic-playbook.md)
 - [Google Ads 转化周期校准方法论](references/ads-maturity-calibration.md)
 - [8 页 A4 日报结构与红绿灯规范](references/report-spec.md)
+- 通用报告资产：[daily_report.html](templates/daily_report.html) · [render_report.py](scripts/render_report.py) · [report_config.example.json](config/report_config.example.json)
