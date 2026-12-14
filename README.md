@@ -23,7 +23,11 @@
 | [页面开发与体验验证](skills/shopify-page-delivery/SKILL.md) | 通用 | 搭建 | 主题开发、可交互预览、功能测试、SimGym、发布回滚与真实订单复盘 |
 | [高客单 DTC 每日经营分析](skills/dtc-daily-report/SKILL.md) | 通用 | DTC 运营 | 6 大 DTC 诊断模型、Google Ads 转化周期校准、全店 MER 与 8 页 A4 日报 |
 | [Judge.me 评价风控与 SEO/GEO](skills/judgeme-review-moderation/SKILL.md) | 通用 | 工具 / 运营 | 增量断点巡检、自动跳过已隐藏评、可搜标题+邮箱、四级 SEO/GEO 矩阵 |
-| [Freshine 品牌专属知识库](brands/freshine/BRAND.md) | 品牌专属 | 实战落地 | Freshine（`freshinelife.com`）品牌画像、运营总控 Skill 与 16 接口 MCP 契约 |
+| [全渠道广告投放与风控](skills/dtc-ads-operations/SKILL.md) | 通用 | DTC 运营 | Google/Meta 修改防抖动铁律、跨时区口径、7 日滚动 MER 与小样隔离 |
+| [全渠道店铺质量与技术 SEO](skills/google-store-quality-and-ads-readiness/SKILL.md) | 通用 | 搭建 / 运营 | GMC Top Quality Store 徽章、Meta CAPI/EMQ/反馈分、CWV 与 Schema |
+| [信任保障与网站协议体系](skills/dtc-policies/SKILL.md) | 通用 | 搭建 / 运营 | 退换货、测量保障、终身质保与高客单服务保障协议起草与合规 |
+| [Omnisend 邮件自动化与大促](skills/dtc-email-omnisend/SKILL.md) | 通用 | DTC 运营 | 小样跟进流、弃结账挽回、大促群发规范与多端测试 |
+| [Freshine 品牌总纲与长期目标](brands/freshine/CHARTER.md) · [BRAND.md](brands/freshine/BRAND.md) | 品牌专属 | 实战落地 | Freshine（`freshinelife.com`）长期目标、全会话守则、运营总控与专属技能库 |
 | [LLM Wiki 长期知识库](.wiki/_index.md) | 知识库 | 全局沉淀 | 遵循 [nvk/llm-wiki](vendor/llm-wiki/AGENTS.md) 协议的脱敏证据、主题编译与活动日志 |
 
 ### 专项参考地图
@@ -49,6 +53,9 @@
 - **阶段 4（2026-11-27）· 省 Token 混合定时巡检架构 & 日报通用渲染引擎沉淀**：
   - 确立「本地 macOS `crontab`（0 Token 增量初筛）+ 有新评才唤起空上下文轻量模型（`agy --model flash`）做语义级商品匹配与 SEO/GEO 复核 + Gmail 自动发信」的极致省 Token 自动化范式；
   - 沉淀通用 8 页 A4 绿白高管级 HTML/PDF 日报渲染引擎（`skills/dtc-daily-report/templates/daily_report.html` + `scripts/render_report.py`）及 Freshine 16 接口 MCP 确定性取数/对账脚本（`brands/freshine/scripts/`）。
+- **阶段 5（2026-12-14）· 多会话分工矩阵、广告风控与全渠道店铺质量体系成型**：
+  - 沉淀 Freshine 原则/守则/长期目标总纲（`brands/freshine/CHARTER.md`），建立总管 + 评价/邮件/社媒/竞品/博客/Policy/Houzz/广告基建的多会话协同闭环；
+  - 补齐 `dtc-ads-operations` + `google-store-quality-and-ads-readiness` + `dtc-policies` + `dtc-email-omnisend` 通用技能，以及 Freshine 品牌层广告风控、店铺质量、博客 SEO/GEO、网站协议与周度 CRO 审计规范。
 
 ---
 

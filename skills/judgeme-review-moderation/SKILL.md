@@ -1,9 +1,9 @@
 ---
 name: judgeme-review-moderation
-description: 通用 Judge.me Reviews 每日增量评价风控与 SEO/GEO 影响巡检技能。自动忽略已隐藏/未发布评价，按增量断点不重复巡检，识别测试垃圾评、脏话、外链、重复刷评及影响 SEO/GEO 的真实差评与黄金好评，并输出 Judge.me 后台可直接搜索的完整标题与邮箱。
+description: 通用 Judge.me Reviews 每日增量评价风控与 SEO/GEO 影响巡检技能。自动忽略已隐藏/未发布评价，按增量断点不重复巡检，识别测试垃圾评、脏话、外链、重复刷评、商品不符及影响 SEO/GEO 的真实差评与黄金好评，输出 Judge.me 后台可直接搜索的完整标题与邮箱，并支持本地 crontab + 空上下文轻量 AI 混合省 Token 架构。
 scope: generic
-version: "2.0"
-updated: 2026-11-26
+version: "2.1"
+updated: 2026-11-27
 ---
 
 # Judge.me 评价风控与 SEO / GEO 巡检（通用技能）

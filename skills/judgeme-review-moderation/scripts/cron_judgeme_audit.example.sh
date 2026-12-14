@@ -19,7 +19,7 @@ OUT_DIR="$WORKDIR/output"
 LATEST_JSON="$OUT_DIR/latest_run.json"
 LOG_FILE="$OUT_DIR/cron.log"
 LOCK_DIR="/tmp/shopify_judgeme_audit.lock"
-RECIPIENT="<YOUR_EMAIL@example.com>"
+RECIPIENT="<RECIPIENT_EMAIL>"
 AGENT_CLI="agy"
 
 mkdir -p "$OUT_DIR"
