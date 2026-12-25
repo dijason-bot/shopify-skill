@@ -28,7 +28,8 @@
 - **原则 2（冷却锁定期）**：广告修改后 **3 天内严禁重复改动**（硬锁），**7 天内尽量不调整**（软冷却，让机器学习与 7 日数据跑完）。
 
 ### 3. 内容、品牌与法务合规红线
-- **品牌与交期口径**：官方品牌名为 **`FreShine`**（`freshinelife.com`）；定制交期统一写 **`7–14 day shipping`**（严禁出现 `2–5 day`）。
+- **品牌与交期口径**：官方品牌名为 **`FreShine`**（`freshinelife.com`）；交期统一写 **正式定制订单 `7–14 day shipping`、样品/小样订单 `2–5 day shipping`**（小样费可抵扣定制单；严禁对定制单写 `2–5 day`）。
+- **内容生产硬核规范（E-E-A-T）**：写任何产品相关博客/集合页/Houzz 文案前**必须先实测读取官网对应 PDP**（成分、GSM、基础遮光率、衬布材质与克重，严禁猜写）；禁 `Admin` 署名（须具象 `Person` + `BlogPosting` `dateModified`）、每节 BLUF 结论前置、附定量参数表、测量类统一链向 `/pages/measurement-tool`、不硬塞已下线的 `HowTo` Schema。
 - **绝对禁词**：全站 PDP、博客、Houzz、社媒、广告与邮件中**严禁出现 `OEKO-TEX® Standard 100`**。
 - **博客优化边界（12/08 锁定）**：**绝不重构或优化 2026-12-08 之前的老博客**，100% 聚焦 12/08 起新博客与站内帮助/协议页。
 - **SEO URL 规范**：所有商品卡片与 `rel="canonical"` 统一指向干净根路径 `/products/<handle>`（禁止 `/collections/.../products/...`）。

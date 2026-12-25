@@ -27,6 +27,7 @@
 | [全渠道店铺质量与技术 SEO](skills/google-store-quality-and-ads-readiness/SKILL.md) | 通用 | 搭建 / 运营 | GMC Top Quality Store 徽章、Meta CAPI/EMQ/反馈分、CWV 与 Schema |
 | [信任保障与网站协议体系](skills/dtc-policies/SKILL.md) | 通用 | 搭建 / 运营 | 退换货、测量保障、终身质保与高客单服务保障协议起草与合规 |
 | [Omnisend 邮件自动化与大促](skills/dtc-email-omnisend/SKILL.md) | 通用 | DTC 运营 | 小样跟进流、弃结账挽回、大促群发规范与多端测试 |
+| [DTC 视频导演与 Seedance 2.0 脚本](skills/dtc-video-scripting/SKILL.md) | 通用 | 搭建 / 运营 | 导演思维、四维运镜法、物理锚点、Lock Line 与官网视频懒加载 |
 | [Freshine 品牌总纲与长期目标](brands/freshine/CHARTER.md) · [BRAND.md](brands/freshine/BRAND.md) | 品牌专属 | 实战落地 | Freshine（`freshinelife.com`）长期目标、全会话守则、运营总控与专属技能库 |
 | [LLM Wiki 长期知识库](.wiki/_index.md) | 知识库 | 全局沉淀 | 遵循 [nvk/llm-wiki](vendor/llm-wiki/AGENTS.md) 协议的脱敏证据、主题编译与活动日志 |
 

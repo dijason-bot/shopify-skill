@@ -24,7 +24,7 @@ updated: 2026-12-14
 | 协议 / 页面 | 核心职责 | 关键业务红线 |
 |---|---|---|
 | **Return Policy** (`/pages/return-policy`) | 排产取消、30 天开箱品牌错漏（包标准运费重做）、未购保客户量错 50% 正价重订 | 下单 **4 小时**内免费改/退；超时收实付净额 **50% 生产调整费**；50% 重订不可叠加促销码 |
-| **Shipping & Worry-Free** (`/pages/shipping-policy`) | 生产配送时效、PO Box 规则、优先排产、VIP 客服与物流破损/丢件/延误 | Worry-Free 仅管优先排产与物流支持，**严禁**写入尺寸重做折扣 |
+| **Shipping & Worry-Free** (`/pages/shipping-policy`) | 生产配送时效、PO Box 规则、优先排产、VIP 客服与物流破损/丢件/延误 | 正式定制单 `7–14 day shipping`、小样单 `2–5 day shipping`（小样费可抵扣定制单）；Worry-Free 仅管优先排产与物流支持，**严禁**写入尺寸重做折扣；全站禁用 `OEKO-TEX® Standard 100` |
 | **Perfect Fit Guarantee** (`/pages/perfect-fit-guarantee`) | 付费尺寸保护（布帘 \$19.99/panel、罗马帘 \$29.99/shade） | 送达 **30 天内**理赔；罗马帘宽 >1"/高 >2"、布帘遮挡宽 >5"/高 >2"；**换货运费客户承担**；正价补差；单品 1 次/家庭终身 4 件多维核验；≥\$300 可要求捐赠/销毁证明；超 4 小时保费不退 |
 | **Lifetime Limited Warranty** (`/pages/warranty-policy`) | **仅限定制布帘**长期材质与工艺制造缺陷（已剥离罗马帘/五金/电动） | PDP 放营销温度版，独立页放法务严谨版；商业单按单书面确认（未确认默认 1 年）；旧品三选一处置（预付寄回/慈善捐赠/客户自行处理）；客户出运费与拆装费 |
 
