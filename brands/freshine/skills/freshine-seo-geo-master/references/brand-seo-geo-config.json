@@ -1,0 +1,41 @@
+{
+  "brand_name": "FreShine",
+  "base_url": "https://freshinelife.com",
+  "user_agent": "FreShine-SEO-GEO-Monitor/1.0 (+https://freshinelife.com)",
+  "mcp_endpoint": "",
+  "check_llms_txt": false,
+  "brand_facts_path": "/pages/brand-facts",
+  "forbidden_terms_regex": [
+    "oeko[\\s\\-_®]*tex"
+  ],
+  "ai_bots": [
+    "OAI-SearchBot",
+    "GPTBot",
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "PerplexityBot",
+    "Google-Extended"
+  ],
+  "core_paths": [
+    "/",
+    "/collections/blackout-curtains",
+    "/collections/linen-curtains",
+    "/collections/sheer-curtain",
+    "/collections/semi-sheer-curtains",
+    "/collections/velvet-curtains",
+    "/collections/thermal-curtains",
+    "/collections/ripple-fold-curtains",
+    "/collections/extra-long-curtains",
+    "/collections/roman-shades",
+    "/products/aether-smart-motorized-curtain-track",
+    "/products/darian-single-custom-traverse-curtain-rod",
+    "/products/arden-adjustable-ripple-fold-curtain-track",
+    "/products/riven-adjustable-curtain-track",
+    "/products/smart-laser-distance-measure-tool",
+    "/pages/measurement-tool",
+    "/pages/perfect-fit-guarantee",
+    "/pages/return-policy",
+    "/pages/fabric-swatches"
+  ],
+  "out_dir": "shopify/seo-geo/audits/snapshots"
+}

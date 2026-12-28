@@ -1,0 +1,24 @@
+{
+  "brand_name": "ExampleBrand",
+  "base_url": "https://example.com",
+  "user_agent": "DTC-SEO-GEO-Monitor/1.0",
+  "mcp_endpoint": "",
+  "check_llms_txt": false,
+  "brand_facts_path": "/pages/brand-facts",
+  "forbidden_terms_regex": [],
+  "ai_bots": [
+    "OAI-SearchBot",
+    "GPTBot",
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "PerplexityBot",
+    "Google-Extended"
+  ],
+  "core_paths": [
+    "/",
+    "/collections/all",
+    "/pages/about",
+    "/pages/return-policy"
+  ],
+  "out_dir": "./seo-geo-snapshots"
+}
