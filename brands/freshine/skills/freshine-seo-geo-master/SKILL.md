@@ -3,11 +3,11 @@ name: freshine-seo-geo-master
 description: Freshine 美国站（freshinelife.com）全站 SEO 与 GEO 战略统筹专属技能。组合调用通用层 `dtc-seo-geo-audit`（v1.0），固化 Freshine 品牌红线、四节点生态、Shopify /llms.txt 替代方案、防抢词治理与 30/60/90 天复盘口径。
 scope: brand
 brand: freshine
-version: "1.1"
-updated: 2026-12-28
+version: "1.2"
+updated: 2026-12-31
 ---
 
-# Freshine SEO & GEO 战略与全站统筹技能（v1.1）
+# Freshine SEO & GEO 战略与全站统筹技能（v1.2）
 
 本技能组合调用通用层 **`skills/dtc-seo-geo-audit/`（v1.0）**（6 层检查架构、0–100 加权评分卡、外部开源雷达与参数化只读监控脚本），专门用于 **Freshine SEO & GEO 独立统筹会话**。本会话管全局规划、技术底盘、词库分配、实体图谱与效果验证，**不抢单篇博客、单页设计或 Houzz 具体执行**。
 
@@ -53,3 +53,19 @@ updated: 2026-12-28
 - **本地专属目录**：`shopify/seo-geo/`（`seo-geo-architecture-master-table.md`、`audits/`、`keywords/`、`schema/`、`scripts/`、`reports/`）。
 - **云盘归档**：沿用既有 `freshine/SEO/`（Folder ID: `1h16DAd-DxgOCbS_yk-ETOyWvjioJvq05`）。
 - **持续优化机制**：外部优秀开源 SEO/GEO 项目统一沉淀至通用层 `skills/dtc-seo-geo-audit/references/upstream-radar.md`，验证有效后同步升级通用与品牌层版本并报总管验收推送 GitHub。
+
+---
+
+## 五、v2.0 无卡点自主日常闭环（2026-12-31 固化）
+
+1. **边界收口**：100% 聚焦热词/流量词挖掘、竞品博客与站外高赞拆解、GEO/SEO 可读性技巧升级与 Skill 持续进化；网站合规与禁词清理由总管统筹协调。
+2. **每日 `08:45`（Asia/Shanghai）无卡点自动闭环**：
+   - **① 5 源收词与打分**：Reddit / Google Trends / GSC / Google Ads / Shopify CRO → 去重 + 4 维 100 分制（≥75 分优先）；
+   - **② 自动拆解 Top 1–2 个 ≥75 分未拆热词并出黄金大纲**：取消“等待人工拍板选词”卡点，供博客/页面/Houzz/视频/社媒/站外评价自主领取开干（用户随时抽查纠偏）；
+   - **③ 本地落盘 & 3 问反思 → 云盘 3 子目录原地更新**（`01_热词与流量词库` / `02_竞品博客与站外拆解` / `03_日常反思与复盘`）→ **发送带流量池列的 HTML 简报邮件**，确保每日 `09:30` 总管早盘可直接引用当天最新热词与 Ads 否词候选。
+3. **15 列全会话共享热词池（`shopify/blog/keywords/daily-keyword-inbox.csv`）**：
+   - 新增 4 个真实流量与市场盘子列：**`gsc_imp_30d`**、**`ads_imp_cost_cpc`**、**`trends_signal`**、**`market_pool_note`**。
+4. **「让人爱读 × AI 爱引」6 条黄金技巧卡**：
+   - 3 秒 BLUF 开头结论、`Skip This If...` 避坑框、每 200 词表格/公式锚点、计算器/小公式富矿（如 `curtain stack back calculator`）、站外人话高信息密度回复公式、首页级 0 点击词标题/Meta 优化公式。
+   - **实测纠偏基准**：Ripple Fold（100–120% 满褶宽）堆布宽约 **`25–30%`（进深 `4–4.5"`）**，略宽于 Pinch Pleat **`20–25%`（进深 `3.5–4"`）**——Ripple Fold 赢在平整统一、不乱炸开，严禁继续沿用“堆布只有 Pinch Pleat 一半宽”的旧误区。
+5. **严守全站红线**：任何五金/电动轨对比继续遵守 `freshine-capability-facts.md` 三大永久停用红线（`Darian` 过弯、`Aether` 断电手拉、`Kaelen` 手拉）与 Shopify 线上零私改超级红线。

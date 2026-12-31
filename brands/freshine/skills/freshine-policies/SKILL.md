@@ -30,7 +30,7 @@ updated: 2026-12-14
 
 ## 3. 每次新增/修订协议的强制流程
 
-1. **先读状态与线上基线**：核对 `shopify/policies/README.md` 与线上 `freshinelife.com/pages/...` 实时文本，确认无本地/线上口径漂移。
+1. **先读状态、只读知识库与线上基线**：核对 `vendor/wiki/concepts/freshine/freshine-capability-facts.md`（严守 `Aether` 停电不能手动拉动、`Kaelen` 不能手动拉开合、`Darian` 角部会受阻等红线）、`vendor/wiki/concepts/freshine/freshine-policies.md`、`shopify/policies/README.md` 及线上 `freshinelife.com/pages/...` 实时文本，确认无本地/线上口径漂移。
 2. **跨协议查重**：逐一核验新条款是否与上述 4 份协议及 `Terms of Service` 第 13 节冲突。
 3. **双语产出**：对客文案用自然**美式英文**（与竞对拉开措辞距离），内部评审与风控摘要用简洁**中文**。
 4. **确认、归档与同步**：

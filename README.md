@@ -28,6 +28,7 @@
 | [信任保障与网站协议体系](skills/dtc-policies/SKILL.md) | 通用 | 搭建 / 运营 | 退换货、测量保障、终身质保与高客单服务保障协议起草与合规 |
 | [Omnisend 邮件自动化与大促](skills/dtc-email-omnisend/SKILL.md) | 通用 | DTC 运营 | 小样跟进流、弃结账挽回、大促群发规范与多端测试 |
 | [DTC 视频导演与 Seedance 2.0 脚本](skills/dtc-video-scripting/SKILL.md) | 通用 | 搭建 / 运营 | 导演思维、四维运镜法、物理锚点、Lock Line 与官网视频懒加载 |
+| [全站 SEO & GEO 战略与统筹](skills/dtc-seo-geo-audit/SKILL.md) | 通用 | 运营 / 增长 | 6 层架构评分卡、防抢词治理、每日 5 源收词与 AI 引用复盘 |
 | [Freshine 品牌总纲与长期目标](brands/freshine/CHARTER.md) · [BRAND.md](brands/freshine/BRAND.md) | 品牌专属 | 实战落地 | Freshine（`freshinelife.com`）长期目标、全会话守则、运营总控与专属技能库 |
 | [LLM Wiki 长期知识库](.wiki/_index.md) | 知识库 | 全局沉淀 | 遵循 [nvk/llm-wiki](vendor/llm-wiki/AGENTS.md) 协议的脱敏证据、主题编译与活动日志 |
 
@@ -57,6 +58,10 @@
 - **阶段 5（2026-12-14）· 多会话分工矩阵、广告风控与全渠道店铺质量体系成型**：
   - 沉淀 Freshine 原则/守则/长期目标总纲（`brands/freshine/CHARTER.md`），建立总管 + 评价/邮件/社媒/竞品/博客/Policy/Houzz/广告基建的多会话协同闭环；
   - 补齐 `dtc-ads-operations` + `google-store-quality-and-ads-readiness` + `dtc-policies` + `dtc-email-omnisend` 通用技能，以及 Freshine 品牌层广告风控、店铺质量、博客 SEO/GEO、网站协议与周度 CRO 审计规范。
+- **阶段 6（2026-12-31）· Shopify 线上零私改超级红线、上游 Wiki 吸收与 SEO/GEO v2.0 自主闭环**：
+  - 固化 **Shopify 线上零私改超级红线** 与 **三大已推翻宣称红线**（`Darian` 过弯、`Aether` 断电手拉、`Kaelen` 手拉）至 `CHARTER.md` 及各专项 Skill；
+  - 升级 `freshine-ads-operations`（2026-12 Google Smart Bidding vs Meta 学习期规则）与 `freshine-blog-seo-geo` v1.4（GEO 场景优先 + 去 AI 化表达）；
+  - 落地 **SEO & GEO v2.0 无卡点自主日常闭环**（`freshine-seo-geo-master` v1.2）：每日 `08:45 CST` 自动 5 源收词 → 15 列共享热词池（含真实 GSC/Ads/Trends 流量盘子）→ 自动拆解 Top 1–2 高分未拆热词并出黄金大纲 → 6 条「让人爱读 × AI 爱引」技巧卡（含 Ripple Fold 堆布宽实测纠偏），全会话按分工协同复用。
 
 ---
 

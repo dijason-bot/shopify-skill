@@ -1,64 +1,53 @@
 ---
 name: dtc-video-scripting
-description: 通用 DTC 独立站视频导演与 Seedance 2.0（多模态视频生成）分镜脚本技能。吸收导演思维（控制大于微操、动作与运镜分离、物理锚点、Lock Line 锁定线、四维运镜法、分段接力），用于制作商品详情页（PDP）、集合页 Hero、安装教程及社媒/广告转化短视频。
+description: 通用 DTC 独立站视频导演、资产表与多宫格分镜、Blender 程序化 3D 白模预演（Code-as-Previz）及跨模型提示词编译（Seedance 2.0/2.5、Kling、Veo）技能。融合导演思维、电影戏剧调度与剪辑动机、4 栏结构化时间轴语法、离线预检诊断、双轨交付与 CWV 性能红线。
 scope: generic
-version: "1.0"
+version: "1.2"
 updated: 2026-12-25
 ---
 
-# DTC 独立站视频导演与 Seedance 2.0 脚本技能（通用层 v1.0）
+# DTC 独立站视频导演、程序化白模与多模型成片技能（通用层 v1.2）
 
-本技能基于 **Seedance 2.0 导演级工作流**，把电商卖点与品牌需求转化为**可执行、防崩坏、跨镜头一致**的专业视频分镜表与多模态提示词（支持文生视频 T2V / 图生视频 I2V / 多模态参考 R2V）。
-
----
-
-## 一、导演 5 大核心铁律（Seedance 2.0 底层思维）
-
-1. **控制大于微操**：每个镜头**只保留 1 个核心物理动作 + 1 个主导运镜**，拒绝在一个 5 秒镜头里同时塞入推拉摇移+多角色复杂交互。
-2. **动作与运镜严格分离**：明确区分「主体在做什么」与「摄影机怎么动」，避免模型把两者混为一谈导致主体扭曲。
-3. **物理锚点替代抽象形容词**：严禁堆砌“电影感、大气、高级、4K”；改用**可见的物理细节与光线反馈**（例如：“午后暖阳穿过亚麻编织纹理投下细长光影，布料底部轻微摆动后自然垂落”）。
-4. **跨镜头 `Lock Line`（锁定线）**：多镜头或长视频续写时，**每个镜头提示词都要重复锁定**：主体外观/材质颜色、光源方向与色温、空间相对位置，防止镜头切换穿帮。
-5. **常驻防崩约束（Constraints）**：所有生成提示词尾部统一附加：
-   - `avoid jitter, avoid temporal flicker, avoid identity drift, preserve exact fabric texture and product geometry`
+本技能将 **电影戏剧调度**、**制片级资产表与分镜板**、**Blender 程序化 3D 白模预演（Code-as-Previz）** 与 **跨模型结构化提示词工程（Seedance 2.0/2.5 / Kling / Veo）** 整合为端到端流水线，彻底消除纯文本抽卡导致的几何变形、焦段乱跳、角色漂移与叙事断裂。
 
 ---
 
-## 二、四维精准运镜规范（Camera Movement）
+## 一、全链路 5 步制片工作流（禁止跳过前置资产锁定）
 
-禁止只写“推近”“环绕”，每条运镜必须写齐 **4 个维度**：
-1. **方向（Direction）**：`push in`（推）/ `pull out`（拉）/ `pan`（摇）/ `truck`（横移）/ `pedestal`（升降）/ `orbit`（环绕）
-2. **速度（Speed）**：`slow`（慢）/ `steady`（匀速）/ `subtle`（微幅），避免默认平庸中速
-3. **幅度（Range）**：如 `45-degree` / `90-degree` / `from wide shot to medium close-up`
-4. **终点（Destination）**：镜头最终停在哪里、要揭示什么卖点（体现导演叙事目的）
-
-> **标准示例**：`A slow, steady 45-degree clockwise orbit around the curtain rod mount, ending in a crisp close-up of the silent matte-black glide track.`
-
----
-
-## 三、标准提示词公式与多模态 `@` 绑定
-
-> **【风格与画幅】 + 【时间轴/单镜头动作】 + 【四维运镜指令】 + 【声音/ASMR 设计】 + 【多模态 `@` 参考绑定】 + 【Lock Line 锁定线 + 防崩约束】**
-
-- **多模态参考规范**（Seedance 2.0 最多 12 文件：`≤9` 图、`≤3` 视频、`≤3` 音频）：
-  - 原样保留标签 `@Image1`、`@Video1`、`@Audio1`，切勿翻译或改动大小写；
-  - 参考视频时须声明用途（如 `Reference @Video1 for camera movement only`）；
-- **分段接力续写（>15s 长视频）**：先出 Clip 1 → 截末尾/上传为 `@Video1` → 用 `Continue from @Video1` + 重复 `Lock Line` 接续 Clip 2。
+1. **Step 1 · Script & Dramaturgy（脚本与动机调度）**：
+   - 先定 1 句话 `Scene Logline`（核心动作 + 空间 + 情绪）；
+   - 所有运镜必须**有动机（Motivated Camera）**，剪辑切点遵循动作连贯与视线轴线优先；单镜只保留 **1 个核心物理动作 + 1 个主导四维运镜**，并强制写死等效焦距（`24mm / 35mm / 50mm / 65mm / 70mm`）防模型焦段乱跳。
+2. **Step 2 · Asset List Lock（先锁 3 类资产清单再出视频）**：
+   - **人物表（Persona Sheet）**：外观、服装、发色与多视角设定；
+   - **空间表（Scene Keys）**：固定房间结构、主光源方向与色温；
+   - **道具与产品表（Prop & Product Assets）**：核心产品硬件截面/纹理与交互道具实拍图，显式分配 `@Image1..N` 角色，不让模型猜用途。
+3. **Step 3 · Previz（双轨选一：多宫格静态分镜板 OR Blender 白模）**：
+   - **情绪/人物叙事片**：先用图片模型出关键帧或 **4/9 宫格分镜板（Storyboard Grid）** 锁定连贯构图；
+   - **精密结构/固定轨道/前后同机位对比片**：走 **Blender Python（`bpy`）5 模块白模预演** + 5 级灰度分层 + 5 帧与 `320×240` 缩略图验收（详见 `references/blender-previz-and-greybox-to-video.md`）。
+4. **Step 4 · 4-Block Multi-Model Prompt Compilation（结构化编译）**：
+   - 告别散文长段落，强制拆为 **`Global Style & @Mapping` / `Subjects & Environment Anchors` / `Timed Action Beats` / `Constraints`** 四栏；按目标引擎（Seedance 2.0/2.5、Kling、Veo）输出适配语法（详见 `references/cinematic-grammar-and-multi-model-prompts.md`）。
+5. **Step 5 · Offline Diagnostics（生成前 0 成本离线预检）**：
+   - 生片前必查 5 项：指令冲突、时间线过载（单节拍 `≤ 1` 事件）、焦段/轴线跳变、`@` 角色未声明、以及固定防崩尾缀是否齐全：
+     `avoid jitter, avoid temporal flicker, avoid identity drift, preserve exact fabric texture and product geometry`
 
 ---
 
-## 四、DTC 电商分镜脚本标准模板（交付给制作/剪辑）
+## 二、电商卡片节奏、双轨交付与 CWV 验收红线
 
-| 镜头编号 | 时间轴 | 景别 | 画面内容（物理动作） | 四维运镜 | 字幕 / 美式英文旁白 | 声音 / SFX | Seedance 2.0 提示词（含 `@` 绑定 & Lock Line） |
-|---|---|---|---|---|---|---|---|
-| S1 | 0–3s | 中全景 | 钩子镜头：痛点对比或惊艳光影开场 | … | … | … | … |
-| S2 | 3–7s | 特写 | 核心卖点物理证明（材质/静音/开合/防漏光） | … | … | … | … |
-| S3 | 7–11s | 中景 | 场景代入与安装便利度展示 | … | … | … | … |
-| S4 | 11–15s | 定格/微推 | 品牌落版 + 明确 CTA | … | … | … | … |
+1. **前 2 秒必见产品与运动**：电商集合页卡片用户停留极短，**前 `1.0–1.5s` 须先亮产品主体，前 `2.0s` 内进入可见运动或核心触发**；严禁前 3 秒静态空镜。
+2. **空间与光学先算后摆**：凡需前景道具（时钟、遥控器、包装字）在 `35mm` 中远景清晰可读，必须提前校核物距与像素字高。
+3. **双轨交付与安全区**：
+   - 画面零 UI 弹窗/箭头/图标/片尾标版；
+   - **Track A（极简微字幕主交付）**：每条仅留 1–2 句短字幕（单句停留 `≥ 2.25–2.50s`），置于兼容 `1:1` 居中裁切与底部控件的安全区（`960×720` 下建议 `x ≥ 140–156 px`、`y ≤ 584–605 px`）；
+   - **Track B（纯无字 Clean Plate 母版）**：同剪辑点输出 0 文字母版，供多模态实景迁移与多语言复用。
+4. **CWV 与合规底线**：
+   - 官网嵌入视频强制 **静态 WebP 封面（`≤ 60 KB`，禁取 `F000` 全暗静态帧，须选黄金运动中段帧）+ Facade 懒加载**，保护移动端 `LCP ≤ 2.5s`；
+   - 网页循环优先 **末帧硬切直接重播**（防叠化重影），**严禁倒放**；
+   - 严禁夸大或编造未经产品页实测核验的物理指标或认证。
 
 ---
 
-## 五、电商网站视频性能与验收红线
+## 三、深度参考规范（按需查阅）
 
-- **网站速度（CWV）优先**：PDP / 集合页嵌入式视频必须用 **静态封面图（WebP）+ 点击懒加载（Facade）**，禁止首屏自动加载重型视频拖垮 LCP。
-- **静音自播兼容**：官网无声播放场景须保证**前 3 秒靠画面+精简英文字幕就能看懂卖点**。
-- **真实参数红线**：视频字幕、口播与画面不得夸大未验证的物理指标或认证。
+- **Blender 程序化白模与 Greybox-to-Photoreal 流水线**：`references/blender-previz-and-greybox-to-video.md`
+- **电影戏剧调度、资产表/宫格法、4 栏时间轴语法、跨模型适配与离线诊断**：`references/cinematic-grammar-and-multi-model-prompts.md`

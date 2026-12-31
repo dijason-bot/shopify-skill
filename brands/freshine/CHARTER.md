@@ -30,13 +30,15 @@
 ### 3. 内容、品牌与法务合规红线
 - **品牌与交期口径**：官方品牌名为 **`FreShine`**（`freshinelife.com`）；交期统一写 **正式定制订单 `7–14 day shipping`、样品/小样订单 `2–5 day shipping`**（小样费可抵扣定制单；严禁对定制单写 `2–5 day`）。
 - **内容生产硬核规范（E-E-A-T）**：写任何产品相关博客/集合页/Houzz 文案前**必须先实测读取官网对应 PDP**（成分、GSM、基础遮光率、衬布材质与克重，严禁猜写）；禁 `Admin` 署名（须具象 `Person` + `BlogPosting` `dateModified`）、每节 BLUF 结论前置、附定量参数表、测量类统一链向 `/pages/measurement-tool`、不硬塞已下线的 `HowTo` Schema。
+- **官方知识库强制遵循（`vendor/wiki/`）**：所有对外宣传、文案、评价与客服回复前，必须核查 `vendor/wiki/concepts/freshine/freshine-capability-facts.md`（严禁引用已推翻宣称：`Darian` 禁写“顺畅过弯”；`Aether` 禁写“停电/无电可手动拉动”；`Kaelen` 禁写“可手动拉开合”）及 `freshine-brand-identity.md`、`freshine-content-rules.md`。
 - **绝对禁词**：全站 PDP、博客、Houzz、社媒、广告与邮件中**严禁出现 `OEKO-TEX® Standard 100`**。
 - **博客优化边界（12/08 锁定）**：**绝不重构或优化 2026-12-08 之前的老博客**，100% 聚焦 12/08 起新博客与站内帮助/协议页。
 - **SEO URL 规范**：所有商品卡片与 `rel="canonical"` 统一指向干净根路径 `/products/<handle>`（禁止 `/collections/.../products/...`）。
 - **内外语言分离**：内部复盘、报告与规范使用简洁中文；面向美国消费者的网页、邮件、社媒与公开回复使用自然美式英文。
 
 ### 4. 授权与安全红线
-- **四大人工确认边界**：对外群发邮件、发布/上线 Shopify 主题、修改广告预算或出价、删除/隐藏真实顾客评价——执行前**必须获得用户明确确认**。
+- **⛔ 超级红线（Shopify 线上零私改，全会话最高优先级）**：**严禁任何会话擅自修改 Shopify 线上内容**（线上主主题 `freshine-shopify/main` `#183971873047`、`shopify theme push/publish/delete`、以及商品/集合/页面/博客/Metaobject/协议/导航/折扣码/设置的任何写入或发布）。默认仅允许只读检查；**即使是用户要求修改，也必须先展示改动清单与影响范围、经用户明确二次确认后，方可执行上线！**
+- **其他人工确认边界**：对外群发邮件、修改广告预算或出价、删除/隐藏真实顾客评价——执行前**必须获得用户明确确认**。
 - **仓库与云盘脱敏红线**：GitHub 仓库（`shopify-skill/`）与 Google Drive（`freshine/`）严禁上传 `.env`、API Token、未脱敏顾客邮箱/订单明细、过程草稿或日志文件；GitHub 公共仓库内个人邮箱一律脱敏为 `<RECIPIENT_EMAIL>`。
 
 ---

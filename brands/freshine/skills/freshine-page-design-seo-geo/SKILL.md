@@ -55,6 +55,7 @@ updated: 2026-12-24
 - **URL 与博客边界**：所有商品链接与 `rel="canonical"` 统一指向干净根路径 `/products/<handle>`（禁止 `/collections/.../products/...`）；**绝不改动 2026-12-08 之前的老博客**。
 - **内外语言分离**：内部线框方案、内链映射表、验收清单使用简洁中文；面向美国顾客的页面文案、标题、Alt、Meta、FAQ 使用自然美式英文。
 - **发布授权**：涉及 Shopify 线上主题发布、页面正式上线，必须先获得用户明确确认。
+- **已推翻宣称永久停用（对齐 `vendor/wiki/concepts/freshine/freshine-capability-facts.md`）**：① `Darian` 杆轨禁写“滑车/挂钩顺畅过弯”；② `Aether` 电动轨（含套装）禁写“停电/无电可手动拉动”（含轻拉启动均需电池有电）；③ `Kaelen` 有线电动轨禁写“可手动拉开合”。
 
 ---
 
